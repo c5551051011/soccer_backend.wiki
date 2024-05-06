@@ -66,3 +66,150 @@ public class ProcessController {
     }
 }
 ```
+
+---
+# Dto
+### ProcessDto
+```
+package com.poem.process.demo.dto;
+
+import com.poem.process.demo.code.StatusCode;
+import com.poem.process.demo.entity.Process;
+import com.poem.process.demo.type.ProcessType;
+import lombok.*;
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class ProcessDto {
+
+    private ProcessType processType;
+    private String processName;
+    private Integer processLevel;
+    private StatusCode statusCode;
+
+    public static ProcessDto fromEntity(Process process) {
+        return ProcessDto.builder()
+                .processType(process.getProcessType())
+                .processName(process.getProcessName())
+                .processLevel(process.getProcessLevel())
+                //.statusCode(process.getStatusCode())
+                .build();
+    }
+
+}
+```
+### CreateProcess 
+```
+package com.poem.process.demo.dto;
+
+
+import com.poem.process.demo.code.StatusCode;
+import com.poem.process.demo.entity.Process;
+import com.poem.process.demo.type.ProcessType;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import lombok.*;
+
+import java.time.LocalDateTime;
+
+public class CreateProcess {
+
+    @Getter
+    @Setter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
+    public static class Request {
+        @NotNull
+        private ProcessType processType;
+        @NotNull
+        private String processName;
+        @Min(1)
+        @Max(7)
+        private Integer processLevel;
+    }
+
+    @Getter
+    @Setter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
+    public static class Response {
+        private ProcessType processType;
+        private String processName;
+        private Integer processLevel;
+        private LocalDateTime createTime;
+        private LocalDateTime updateTime;
+
+        public static Response fromEntity(Process process) {
+            return Response.builder()
+                    .processType(process.getProcessType())
+                    .processName(process.getProcessName())
+                    .processLevel(process.getProcessLevel())
+                    .build();
+        }
+    }
+}
+```
+### UpdateProcess
+```
+package com.poem.process.demo.dto;
+
+
+import com.poem.process.demo.entity.Process;
+import com.poem.process.demo.type.ProcessType;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import lombok.*;
+
+import java.time.LocalDateTime;
+
+public class UpdateProcess {
+
+    @Getter
+    @Setter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
+    public static class Request {
+        private ProcessType processType;
+        @NotNull
+        private String processName;
+
+        /* Can not update
+        @Min(1)
+        @Max(7)
+        private Integer processLevel;
+         */
+    }
+
+    @Getter
+    @Setter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Builder
+    public static class Response {
+        private ProcessType processType;
+        private String processName;
+        private Integer processLevel;
+        private LocalDateTime createTime;
+        private LocalDateTime updateTime;
+
+        public static Response fromEntity(Process process) {
+            return Response.builder()
+                    .processType(process.getProcessType())
+                    .processName(process.getProcessName())
+                    .processLevel(process.getProcessLevel())
+                    .build();
+        }
+    }
+}
+```
+
+---
+# Entity
